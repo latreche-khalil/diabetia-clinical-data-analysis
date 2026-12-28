@@ -1,0 +1,1462 @@
+{
+  "integrity": {
+    "zip_path": "d:\\Downloads\\hk_database_17ago2023.zip",
+    "zip_size_mb": 69.4,
+    "member_name": "hk_database.csv",
+    "uncompressed_size_mb": 835.33,
+    "compressed_size_mb": 69.39,
+    "sha256": "64ca90e8f480592182855b08754d514540b800e8f4a4394d018ea4802328e98e",
+    "official_match": true
+  },
+  "dictionary_group_counts": {
+    "Medical Diagnosis": 167,
+    "Drugs": 148,
+    "Laboratories": 128,
+    "Measurements": 49,
+    "Demographics": 17,
+    "Predictions": 11
+  },
+  "full_raw_audit": {
+    "n_rows": 477036,
+    "n_cols": 520,
+    "total_cells": 248058720,
+    "total_missing_cells": 60753657,
+    "global_missing_pct": 24.492,
+    "unique_ids": 477036,
+    "duplicate_ids": 0,
+    "exact_duplicate_rows": 0,
+    "unique_patients": 137131,
+    "patients_with_multiple_windows": 98572,
+    "pct_patients_multiple_windows": 71.88,
+    "rows_from_multi_window_patients": 438477,
+    "pct_rows_from_multi_window_patients": 91.92,
+    "windows_per_patient_mean": 3.479,
+    "windows_per_patient_median": 2.0,
+    "windows_per_patient_max": 15,
+    "n_constant_numeric_cols": 10,
+    "constant_numeric_cols": [
+      "heart_attack",
+      "acute_myocarditis",
+      "rheumatic_chorea",
+      "other_types_of_hyperalimentation",
+      "endocrine_disorders_in_diseases_classified_elsewhere",
+      "glycoprotein_metabolism_disorders",
+      "puberty_disorders_not_elsewhere_classified",
+      "fn_urine_culture_std",
+      "fn_urine_culture_slope",
+      "antiarrhythmics_slope"
+    ]
+  },
+  "window_overlap": {
+    "n_consecutive_pairs": 339905,
+    "x_window_days_median": 730.0,
+    "y_window_days_median": 365.0,
+    "xy_gap_days_median": 0.0,
+    "consecutive_shift_days_median": 365.0,
+    "x_overlap_days_median": 365.0,
+    "pct_consecutive_with_x_overlap": 100.0,
+    "pct_consecutive_with_y_inside_next_x": 100.0
+  },
+  "raw_subset_warnings": [
+    "REPEATED PATIENTS: 98,572 (71.88%) patients appear in multiple rows (max 15 windows/patient). Do NOT treat rows as independent observations.",
+    "EMPTY OBSERVATION WINDOWS: 62,266 rows (13.05%) have no recorded visits (careunit & count_cx_w are null) and zero measurements.",
+    "HIGH MISSINGNESS (>=50%): 15 columns exceed 50% missingness (clinically indicated laboratory tests \u2014 likely MAR/MNAR; avoid blind imputation).",
+    "PHYSIOLOGICAL INCONSISTENCY: 60 observations have Systolic BP <= Diastolic BP.",
+    "TEMPORAL LEAKAGE RISK: 465 rows have dx_year_e11 > year(x_end). Exclude dx_year_e11, dx_age_e11, last_cx, and years_cx from predictive features."
+  ],
+  "active_window_log": {
+    "raw_rows": 477036,
+    "raw_patients": 137131,
+    "zero_visit_patients_excluded": 457,
+    "zero_visit_patient_rows_excluded": 1112,
+    "empty_windows_among_active_patients": 61154,
+    "total_empty_windows_removed": 62266,
+    "active_rows_retained": 414770,
+    "active_patients_retained": 136674
+  },
+  "plausibility_cleaning": [
+    {
+      "column": "fn_weight_median",
+      "clinical_name": "Weight",
+      "unit": "kg",
+      "valid_before": 401926,
+      "extreme_low": 20.0,
+      "extreme_high": 635.0,
+      "n_set_to_nan": 17,
+      "pct_set_to_nan": 0.0042
+    },
+    {
+      "column": "fn_height_median",
+      "clinical_name": "Height",
+      "unit": "m",
+      "valid_before": 401946,
+      "extreme_low": 0.546,
+      "extreme_high": 2.72,
+      "n_set_to_nan": 0,
+      "pct_set_to_nan": 0.0
+    },
+    {
+      "column": "bmi_median",
+      "clinical_name": "BMI",
+      "unit": "kg/m\u00b2",
+      "valid_before": 401907,
+      "extreme_low": 6.7,
+      "extreme_high": 100.0,
+      "n_set_to_nan": 0,
+      "pct_set_to_nan": 0.0
+    },
+    {
+      "column": "fn_ta_systolic_median",
+      "clinical_name": "Systolic blood pressure",
+      "unit": "mmHg",
+      "valid_before": 389079,
+      "extreme_low": 50.0,
+      "extreme_high": 250.0,
+      "n_set_to_nan": 8,
+      "pct_set_to_nan": 0.0021
+    },
+    {
+      "column": "fn_ta_diastolic_median",
+      "clinical_name": "Diastolic blood pressure",
+      "unit": "mmHg",
+      "valid_before": 389113,
+      "extreme_low": 20.0,
+      "extreme_high": 150.0,
+      "n_set_to_nan": 3,
+      "pct_set_to_nan": 0.0008
+    },
+    {
+      "column": "fn_temperature_median",
+      "clinical_name": "Body temperature",
+      "unit": "\u00b0C",
+      "valid_before": 395210,
+      "extreme_low": 13.7,
+      "extreme_high": 46.5,
+      "n_set_to_nan": 0,
+      "pct_set_to_nan": 0.0
+    },
+    {
+      "column": "in_heart_rate_median",
+      "clinical_name": "Heart rate",
+      "unit": "beats/min",
+      "valid_before": 363654,
+      "extreme_low": 20.0,
+      "extreme_high": 600.0,
+      "n_set_to_nan": 0,
+      "pct_set_to_nan": 0.0
+    },
+    {
+      "column": "in_respiratory_frequency_median",
+      "clinical_name": "Respiratory rate",
+      "unit": "breaths/min",
+      "valid_before": 361578,
+      "extreme_low": 8.0,
+      "extreme_high": 40.0,
+      "n_set_to_nan": 21,
+      "pct_set_to_nan": 0.0058
+    },
+    {
+      "column": "fn_fasting_glucose_median",
+      "clinical_name": "Fasting glucose",
+      "unit": "mg/dL",
+      "valid_before": 46403,
+      "extreme_low": 10.0,
+      "extreme_high": 1000.0,
+      "n_set_to_nan": 18,
+      "pct_set_to_nan": 0.0388
+    },
+    {
+      "column": "in_glucose_median",
+      "clinical_name": "Blood glucose",
+      "unit": "mg/dL",
+      "valid_before": 169439,
+      "extreme_low": 10.0,
+      "extreme_high": 1000.0,
+      "n_set_to_nan": 26,
+      "pct_set_to_nan": 0.0153
+    },
+    {
+      "column": "fn_glycemia_median",
+      "clinical_name": "Blood glucose (glycemia)",
+      "unit": "mg/dL",
+      "valid_before": 22767,
+      "extreme_low": 10.0,
+      "extreme_high": 1000.0,
+      "n_set_to_nan": 16,
+      "pct_set_to_nan": 0.0703
+    },
+    {
+      "column": "fn_capillary_glucose_median",
+      "clinical_name": "Capillary glucose",
+      "unit": "mg/dL",
+      "valid_before": 7226,
+      "extreme_low": 10.0,
+      "extreme_high": 1000.0,
+      "n_set_to_nan": 11,
+      "pct_set_to_nan": 0.1522
+    },
+    {
+      "column": "fn_hemoglobin_median",
+      "clinical_name": "HbA1c",
+      "unit": "%",
+      "valid_before": 8773,
+      "extreme_low": 3.0,
+      "extreme_high": 61.5,
+      "n_set_to_nan": 5,
+      "pct_set_to_nan": 0.057
+    },
+    {
+      "column": "fn_triglycerides_median",
+      "clinical_name": "Triglycerides",
+      "unit": "mg/dL",
+      "valid_before": 28840,
+      "extreme_low": 0.0,
+      "extreme_high": 10000.0,
+      "n_set_to_nan": 0,
+      "pct_set_to_nan": 0.0
+    },
+    {
+      "column": "fn_cholesterol_median",
+      "clinical_name": "Total cholesterol",
+      "unit": "mg/dL",
+      "valid_before": 46719,
+      "extreme_low": 0.0,
+      "extreme_high": 1000.0,
+      "n_set_to_nan": 0,
+      "pct_set_to_nan": 0.0
+    },
+    {
+      "column": "fn_creatinine_median",
+      "clinical_name": "Creatinine",
+      "unit": "mg/dL",
+      "valid_before": 16412,
+      "extreme_low": 0.0,
+      "extreme_high": 20.0,
+      "n_set_to_nan": 0,
+      "pct_set_to_nan": 0.0
+    },
+    {
+      "column": "fn_urea_median",
+      "clinical_name": "Urea",
+      "unit": "mg/dL",
+      "valid_before": 8021,
+      "extreme_low": 0.0,
+      "extreme_high": 642.0,
+      "n_set_to_nan": 0,
+      "pct_set_to_nan": 0.0
+    },
+    {
+      "column": "fn_aurico_median",
+      "clinical_name": "Uric acid",
+      "unit": "mg/dL",
+      "valid_before": 16426,
+      "extreme_low": 0.0,
+      "extreme_high": 20.0,
+      "n_set_to_nan": 7,
+      "pct_set_to_nan": 0.0426
+    },
+    {
+      "column": "SBP <= DBP",
+      "clinical_name": "Blood pressure consistency check",
+      "unit": "mmHg",
+      "valid_before": 389048,
+      "extreme_low": null,
+      "extreme_high": null,
+      "n_set_to_nan": 53,
+      "pct_set_to_nan": 0.0136
+    }
+  ],
+  "baseline_t2d_strata": {
+    "Without T2D": 103360,
+    "T2D without complications": 27297,
+    "T2D with complications": 6017
+  },
+  "baseline_sex_counts": {
+    "F": 79098,
+    "M": 57576
+  },
+  "baseline_describe": [
+    {
+      "variable": "age_at_wx",
+      "count": 136674.0,
+      "mean": 48.54,
+      "std": 18.06,
+      "min": 18.0,
+      "25%": 33.0,
+      "50%": 49.0,
+      "75%": 63.0,
+      "max": 97.0
+    },
+    {
+      "variable": "count_cx_w",
+      "count": 136674.0,
+      "mean": 13.89,
+      "std": 10.2,
+      "min": 1.0,
+      "25%": 5.0,
+      "50%": 12.0,
+      "75%": 22.0,
+      "max": 153.0
+    },
+    {
+      "variable": "bmi_median",
+      "count": 131577.0,
+      "mean": 28.43,
+      "std": 5.12,
+      "min": 9.26,
+      "25%": 24.94,
+      "50%": 27.91,
+      "75%": 31.25,
+      "max": 86.95
+    },
+    {
+      "variable": "fn_ta_systolic_median",
+      "count": 127512.0,
+      "mean": 117.61,
+      "std": 8.13,
+      "min": 70.0,
+      "25%": 110.0,
+      "50%": 120.0,
+      "75%": 120.0,
+      "max": 220.0
+    },
+    {
+      "variable": "fn_ta_diastolic_median",
+      "count": 127523.0,
+      "mean": 75.31,
+      "std": 5.75,
+      "min": 40.0,
+      "25%": 70.0,
+      "50%": 76.0,
+      "75%": 80.0,
+      "max": 130.0
+    },
+    {
+      "variable": "in_heart_rate_median",
+      "count": 117899.0,
+      "mean": 74.93,
+      "std": 5.26,
+      "min": 20.0,
+      "25%": 70.25,
+      "50%": 75.0,
+      "75%": 78.0,
+      "max": 132.0
+    },
+    {
+      "variable": "in_glucose_median",
+      "count": 49450.0,
+      "mean": 113.07,
+      "std": 48.59,
+      "min": 10.0,
+      "25%": 90.0,
+      "50%": 100.0,
+      "75%": 120.0,
+      "max": 995.0
+    },
+    {
+      "variable": "fn_fasting_glucose_median",
+      "count": 17662.0,
+      "mean": 131.6,
+      "std": 40.55,
+      "min": 44.0,
+      "25%": 109.0,
+      "50%": 122.0,
+      "75%": 140.0,
+      "max": 862.0
+    },
+    {
+      "variable": "fn_hemoglobin_median",
+      "count": 4493.0,
+      "mean": 7.45,
+      "std": 1.89,
+      "min": 3.4,
+      "25%": 6.15,
+      "50%": 6.85,
+      "75%": 8.2,
+      "max": 18.2
+    },
+    {
+      "variable": "fn_triglycerides_median",
+      "count": 11144.0,
+      "mean": 198.63,
+      "std": 108.64,
+      "min": 6.0,
+      "25%": 131.0,
+      "50%": 174.25,
+      "75%": 234.0,
+      "max": 1494.0
+    },
+    {
+      "variable": "fn_cholesterol_median",
+      "count": 18132.0,
+      "mean": 182.67,
+      "std": 39.37,
+      "min": 1.02,
+      "25%": 157.0,
+      "50%": 181.0,
+      "75%": 206.0,
+      "max": 460.2
+    },
+    {
+      "variable": "fn_creatinine_median",
+      "count": 6689.0,
+      "mean": 0.9,
+      "std": 0.55,
+      "min": 0.05,
+      "25%": 0.7,
+      "50%": 0.8,
+      "75%": 1.0,
+      "max": 10.0
+    }
+  ],
+  "hba1c_baseline_flow": {
+    "input_rows": 136674,
+    "with_plausible_hba1c": 4493,
+    "simple_regression_complete": 4480,
+    "multiple_regression_complete": 3686,
+    "unique_patients_multiple": 3686,
+    "pct_t2d": 100.0
+  },
+  "hba1c_multiwindow_flow": {
+    "input_rows": 414770,
+    "with_plausible_hba1c": 8768,
+    "simple_regression_complete": 8748,
+    "multiple_regression_complete": 7106,
+    "unique_patients_multiple": 5040,
+    "pct_t2d": 100.0
+  },
+  "clustering_flow": {
+    "baseline_patients_total": 136674,
+    "complete_clustering_patients": 49390,
+    "pct_of_baseline": 36.14,
+    "pct_t2d": 42.46,
+    "pct_htn": 54.39
+  },
+  "statistics": {
+    "correlations": [
+      {
+        "pair": "Fasting Glucose vs. HbA1c (T2D baseline)",
+        "var_x": "fn_fasting_glucose_median",
+        "var_y": "fn_hemoglobin_median",
+        "n": 4480,
+        "pearson_r": 0.5368,
+        "pearson_95ci": "[0.516, 0.557]",
+        "pearson_p": "< 1e-300",
+        "spearman_rho": 0.5165,
+        "spearman_p": "< 1e-300"
+      },
+      {
+        "pair": "Triglycerides vs. HbA1c (T2D baseline)",
+        "var_x": "fn_triglycerides_median",
+        "var_y": "fn_hemoglobin_median",
+        "n": 3772,
+        "pearson_r": 0.1464,
+        "pearson_95ci": "[0.115, 0.177]",
+        "pearson_p": "1.63e-19",
+        "spearman_rho": 0.1458,
+        "spearman_p": "2.28e-19"
+      },
+      {
+        "pair": "Total Cholesterol vs. HbA1c (T2D baseline)",
+        "var_x": "fn_cholesterol_median",
+        "var_y": "fn_hemoglobin_median",
+        "n": 3731,
+        "pearson_r": 0.1185,
+        "pearson_95ci": "[0.087, 0.150]",
+        "pearson_p": "3.78e-13",
+        "spearman_rho": 0.091,
+        "spearman_p": "2.58e-08"
+      },
+      {
+        "pair": "Age vs. Systolic BP (full baseline)",
+        "var_x": "age_at_wx",
+        "var_y": "fn_ta_systolic_median",
+        "n": 127512,
+        "pearson_r": 0.3276,
+        "pearson_95ci": "[0.323, 0.333]",
+        "pearson_p": "< 1e-300",
+        "spearman_rho": 0.3512,
+        "spearman_p": "< 1e-300"
+      },
+      {
+        "pair": "BMI vs. Systolic BP (full baseline)",
+        "var_x": "bmi_median",
+        "var_y": "fn_ta_systolic_median",
+        "n": 127440,
+        "pearson_r": 0.2404,
+        "pearson_95ci": "[0.235, 0.246]",
+        "pearson_p": "< 1e-300",
+        "spearman_rho": 0.2535,
+        "spearman_p": "< 1e-300"
+      },
+      {
+        "pair": "BMI vs. Blood Glucose (full baseline)",
+        "var_x": "bmi_median",
+        "var_y": "in_glucose_median",
+        "n": 49442,
+        "pearson_r": 0.0628,
+        "pearson_95ci": "[0.054, 0.072]",
+        "pearson_p": "2.22e-44",
+        "spearman_rho": 0.1544,
+        "spearman_p": "3.01e-261"
+      },
+      {
+        "pair": "Age vs. Blood Glucose (full baseline)",
+        "var_x": "age_at_wx",
+        "var_y": "in_glucose_median",
+        "n": 49450,
+        "pearson_r": 0.0842,
+        "pearson_95ci": "[0.075, 0.093]",
+        "pearson_p": "2.03e-78",
+        "spearman_rho": 0.2011,
+        "spearman_p": "< 1e-300"
+      }
+    ],
+    "chi_square": [
+      {
+        "test_label": "Sex vs. Baseline T2D Stratum",
+        "var_row": "cs_sex",
+        "var_col": "t2d_group",
+        "n": 136674,
+        "chi2_stat": 55.99,
+        "dof": 2,
+        "p_value": "6.95e-13",
+        "cramers_v": 0.0202,
+        "effect_magnitude": "Negligible/Small"
+      },
+      {
+        "test_label": "Essential Hypertension vs. Baseline T2D Stratum",
+        "var_row": "has_htn",
+        "var_col": "t2d_group",
+        "n": 136674,
+        "chi2_stat": 27612.96,
+        "dof": 2,
+        "p_value": "< 1e-300",
+        "cramers_v": 0.4495,
+        "effect_magnitude": "Moderate-to-Large"
+      },
+      {
+        "test_label": "Dyslipidemia vs. Baseline T2D Stratum",
+        "var_row": "has_dyslip",
+        "var_col": "t2d_group",
+        "n": 136674,
+        "chi2_stat": 9740.25,
+        "dof": 2,
+        "p_value": "< 1e-300",
+        "cramers_v": 0.267,
+        "effect_magnitude": "Small-to-Moderate"
+      },
+      {
+        "test_label": "WHO BMI Category vs. Baseline T2D Stratum",
+        "var_row": "bmi_category",
+        "var_col": "t2d_group",
+        "n": 131577,
+        "chi2_stat": 3672.93,
+        "dof": 6,
+        "p_value": "< 1e-300",
+        "cramers_v": 0.1181,
+        "effect_magnitude": "Small-to-Moderate"
+      }
+    ],
+    "kruskal_welch_omnibus": [
+      {
+        "variable": "Age (years)",
+        "column": "age_at_wx",
+        "n_total": 136674,
+        "median_Without T2D": "43.0 (29.0-59.0)",
+        "median_T2D without complications": "60.0 (52.0-69.0)",
+        "median_T2D with complications": "64.0 (56.0-71.0)",
+        "kruskal_H": 20129.18,
+        "kruskal_p": "< 1e-300",
+        "epsilon_sq": 0.1473,
+        "welch_F": 17152.14,
+        "welch_p": "1.11e-16"
+      },
+      {
+        "variable": "BMI (kg/m\u00b2)",
+        "column": "bmi_median",
+        "n_total": 131577,
+        "median_Without T2D": "27.4 (24.5-30.8)",
+        "median_T2D without complications": "29.5 (26.6-33.0)",
+        "median_T2D with complications": "28.5 (25.7-32.1)",
+        "kruskal_H": 4307.77,
+        "kruskal_p": "< 1e-300",
+        "epsilon_sq": 0.0327,
+        "welch_F": 2124.15,
+        "welch_p": "1.11e-16"
+      },
+      {
+        "variable": "Systolic BP (mmHg)",
+        "column": "fn_ta_systolic_median",
+        "n_total": 127512,
+        "median_Without T2D": "120.0 (110.0-120.0)",
+        "median_T2D without complications": "120.0 (120.0-120.0)",
+        "median_T2D with complications": "120.0 (120.0-120.0)",
+        "kruskal_H": 6249.48,
+        "kruskal_p": "< 1e-300",
+        "epsilon_sq": 0.049,
+        "welch_F": 2971.65,
+        "welch_p": "1.11e-16"
+      },
+      {
+        "variable": "Diastolic BP (mmHg)",
+        "column": "fn_ta_diastolic_median",
+        "n_total": 127523,
+        "median_Without T2D": "75.0 (70.0-80.0)",
+        "median_T2D without complications": "80.0 (70.0-80.0)",
+        "median_T2D with complications": "80.0 (70.0-80.0)",
+        "kruskal_H": 2217.79,
+        "kruskal_p": "< 1e-300",
+        "epsilon_sq": 0.0174,
+        "welch_F": 1178.5,
+        "welch_p": "1.11e-16"
+      },
+      {
+        "variable": "Blood Glucose (mg/dL)",
+        "column": "in_glucose_median",
+        "n_total": 49450,
+        "median_Without T2D": "93.5 (85.0-100.0)",
+        "median_T2D without complications": "120.0 (104.0-147.0)",
+        "median_T2D with complications": "126.0 (108.0-156.0)",
+        "kruskal_H": 18658.07,
+        "kruskal_p": "< 1e-300",
+        "epsilon_sq": 0.3773,
+        "welch_F": 4415.8,
+        "welch_p": "1.11e-16"
+      },
+      {
+        "variable": "Visits per 2-Yr Window",
+        "column": "count_cx_w",
+        "n_total": 136674,
+        "median_Without T2D": "9.0 (4.0-18.0)",
+        "median_T2D without complications": "22.0 (15.0-26.0)",
+        "median_T2D with complications": "24.0 (20.0-27.0)",
+        "kruskal_H": 25058.66,
+        "kruskal_p": "< 1e-300",
+        "epsilon_sq": 0.1833,
+        "welch_F": 15468.39,
+        "welch_p": "1.11e-16"
+      }
+    ],
+    "mannwhitney_posthoc": [
+      {
+        "variable": "Age (years)",
+        "group_1": "Without T2D",
+        "group_2": "T2D without complications",
+        "median_1": 43.0,
+        "median_2": 60.0,
+        "diff_med_2_minus_1": 17.0,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.4951
+      },
+      {
+        "variable": "Age (years)",
+        "group_1": "Without T2D",
+        "group_2": "T2D with complications",
+        "median_1": 43.0,
+        "median_2": 64.0,
+        "diff_med_2_minus_1": 21.0,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.5963
+      },
+      {
+        "variable": "Age (years)",
+        "group_1": "T2D without complications",
+        "group_2": "T2D with complications",
+        "median_1": 60.0,
+        "median_2": 64.0,
+        "diff_med_2_minus_1": 4.0,
+        "p_bonferroni": "9.35e-92",
+        "rank_biserial_r": 0.1674
+      },
+      {
+        "variable": "BMI (kg/m\u00b2)",
+        "group_1": "Without T2D",
+        "group_2": "T2D without complications",
+        "median_1": 27.41,
+        "median_2": 29.49,
+        "diff_med_2_minus_1": 2.08,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.2551
+      },
+      {
+        "variable": "BMI (kg/m\u00b2)",
+        "group_1": "Without T2D",
+        "group_2": "T2D with complications",
+        "median_1": 27.41,
+        "median_2": 28.53,
+        "diff_med_2_minus_1": 1.12,
+        "p_bonferroni": "1.22e-83",
+        "rank_biserial_r": 0.149
+      },
+      {
+        "variable": "BMI (kg/m\u00b2)",
+        "group_1": "T2D without complications",
+        "group_2": "T2D with complications",
+        "median_1": 29.49,
+        "median_2": 28.53,
+        "diff_med_2_minus_1": -0.96,
+        "p_bonferroni": "2.15e-40",
+        "rank_biserial_r": -0.1102
+      },
+      {
+        "variable": "Systolic BP (mmHg)",
+        "group_1": "Without T2D",
+        "group_2": "T2D without complications",
+        "median_1": 120.0,
+        "median_2": 120.0,
+        "diff_med_2_minus_1": 0.0,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.2587
+      },
+      {
+        "variable": "Systolic BP (mmHg)",
+        "group_1": "Without T2D",
+        "group_2": "T2D with complications",
+        "median_1": 120.0,
+        "median_2": 120.0,
+        "diff_med_2_minus_1": 0.0,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.3122
+      },
+      {
+        "variable": "Systolic BP (mmHg)",
+        "group_1": "T2D without complications",
+        "group_2": "T2D with complications",
+        "median_1": 120.0,
+        "median_2": 120.0,
+        "diff_med_2_minus_1": 0.0,
+        "p_bonferroni": "1.68e-16",
+        "rank_biserial_r": 0.06
+      },
+      {
+        "variable": "Diastolic BP (mmHg)",
+        "group_1": "Without T2D",
+        "group_2": "T2D without complications",
+        "median_1": 75.0,
+        "median_2": 80.0,
+        "diff_med_2_minus_1": 5.0,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.1581
+      },
+      {
+        "variable": "Diastolic BP (mmHg)",
+        "group_1": "Without T2D",
+        "group_2": "T2D with complications",
+        "median_1": 75.0,
+        "median_2": 80.0,
+        "diff_med_2_minus_1": 5.0,
+        "p_bonferroni": "3.89e-137",
+        "rank_biserial_r": 0.1798
+      },
+      {
+        "variable": "Diastolic BP (mmHg)",
+        "group_1": "T2D without complications",
+        "group_2": "T2D with complications",
+        "median_1": 80.0,
+        "median_2": 80.0,
+        "diff_med_2_minus_1": 0.0,
+        "p_bonferroni": "0.0044",
+        "rank_biserial_r": 0.0237
+      },
+      {
+        "variable": "Blood Glucose (mg/dL)",
+        "group_1": "Without T2D",
+        "group_2": "T2D without complications",
+        "median_1": 93.5,
+        "median_2": 120.0,
+        "diff_med_2_minus_1": 26.5,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.7108
+      },
+      {
+        "variable": "Blood Glucose (mg/dL)",
+        "group_1": "Without T2D",
+        "group_2": "T2D with complications",
+        "median_1": 93.5,
+        "median_2": 126.0,
+        "diff_med_2_minus_1": 32.5,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.7397
+      },
+      {
+        "variable": "Blood Glucose (mg/dL)",
+        "group_1": "T2D without complications",
+        "group_2": "T2D with complications",
+        "median_1": 120.0,
+        "median_2": 126.0,
+        "diff_med_2_minus_1": 6.0,
+        "p_bonferroni": "6.53e-16",
+        "rank_biserial_r": 0.0812
+      },
+      {
+        "variable": "Visits per 2-Yr Window",
+        "group_1": "Without T2D",
+        "group_2": "T2D without complications",
+        "median_1": 9.0,
+        "median_2": 22.0,
+        "diff_med_2_minus_1": 13.0,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.5453
+      },
+      {
+        "variable": "Visits per 2-Yr Window",
+        "group_1": "Without T2D",
+        "group_2": "T2D with complications",
+        "median_1": 9.0,
+        "median_2": 24.0,
+        "diff_med_2_minus_1": 15.0,
+        "p_bonferroni": "< 1e-300",
+        "rank_biserial_r": 0.6897
+      },
+      {
+        "variable": "Visits per 2-Yr Window",
+        "group_1": "T2D without complications",
+        "group_2": "T2D with complications",
+        "median_1": 22.0,
+        "median_2": 24.0,
+        "diff_med_2_minus_1": 2.0,
+        "p_bonferroni": "5.62e-101",
+        "rank_biserial_r": 0.1757
+      }
+    ],
+    "wilcoxon_paired_longitudinal": [
+      {
+        "variable": "BMI (kg/m\u00b2)",
+        "n_paired_patients": 30959,
+        "median_gap_years": 7.0,
+        "baseline_median": 27.99,
+        "followup_median": 28.28,
+        "median_change": 0.34,
+        "mean_change": 0.34,
+        "wilcoxon_W": 197707729.5,
+        "p_value": "4.94e-111",
+        "rank_biserial_r": 0.1481
+      },
+      {
+        "variable": "Systolic BP (mmHg)",
+        "n_paired_patients": 28196,
+        "median_gap_years": 8.0,
+        "baseline_median": 120.0,
+        "followup_median": 120.0,
+        "median_change": 0.0,
+        "mean_change": -0.53,
+        "wilcoxon_W": 70523263.0,
+        "p_value": "7.64e-18",
+        "rank_biserial_r": -0.0744
+      },
+      {
+        "variable": "Diastolic BP (mmHg)",
+        "n_paired_patients": 28212,
+        "median_gap_years": 8.0,
+        "baseline_median": 80.0,
+        "followup_median": 75.0,
+        "median_change": 0.0,
+        "mean_change": -1.47,
+        "wilcoxon_W": 56553206.0,
+        "p_value": "2.32e-275",
+        "rank_biserial_r": -0.3022
+      },
+      {
+        "variable": "Blood Glucose (mg/dL)",
+        "n_paired_patients": 6788,
+        "median_gap_years": 8.0,
+        "baseline_median": 111.0,
+        "followup_median": 115.0,
+        "median_change": 3.0,
+        "mean_change": -0.12,
+        "wilcoxon_W": 9811645.5,
+        "p_value": "6.54e-09",
+        "rank_biserial_r": 0.0828
+      }
+    ]
+  },
+  "regression": {
+    "simple_all_baseline": {
+      "n_total": 4480,
+      "n_train": 3584,
+      "n_test": 896,
+      "intercept": 3.3835,
+      "slope": 0.03206,
+      "slope_95ci": [
+        0.03039,
+        0.03373
+      ],
+      "slope_p_value": 1.01189259467565e-262,
+      "train_metrics": {
+        "MAE": 1.1486,
+        "RMSE": 1.5861,
+        "R2": 0.2845
+      },
+      "test_metrics": {
+        "MAE": 1.1932,
+        "RMSE": 1.6204,
+        "R2": 0.3007
+      },
+      "cv5_metrics": {
+        "MAE_mean": 1.1595,
+        "MAE_std": 0.0266,
+        "RMSE_mean": 1.593,
+        "RMSE_std": 0.0421,
+        "R2_mean": 0.2864,
+        "R2_std": 0.0104
+      }
+    },
+    "simple_matched_sample": {
+      "n_total": 3686,
+      "test_metrics": {
+        "MAE": 1.1611,
+        "RMSE": 1.6024,
+        "R2": 0.2656
+      },
+      "cv5_metrics": {
+        "MAE_mean": 1.1684,
+        "MAE_std": 0.0145,
+        "RMSE_mean": 1.5988,
+        "RMSE_std": 0.0315,
+        "R2_mean": 0.291,
+        "R2_std": 0.0191
+      }
+    },
+    "multiple_core": {
+      "n_total": 3686,
+      "n_train": 2948,
+      "n_test": 738,
+      "train_metrics": {
+        "MAE": 1.1504,
+        "RMSE": 1.5829,
+        "R2": 0.3126
+      },
+      "test_metrics": {
+        "MAE": 1.1456,
+        "RMSE": 1.5768,
+        "R2": 0.2888
+      },
+      "train_adj_r2": 0.3105,
+      "f_stat": 148.43,
+      "f_pvalue": 1.4126402079351424e-231,
+      "cv5_metrics": {
+        "MAE_mean": 1.1584,
+        "MAE_std": 0.0211,
+        "RMSE_mean": 1.5867,
+        "RMSE_std": 0.0305,
+        "R2_mean": 0.3018,
+        "R2_std": 0.017
+      },
+      "diagnostics": {
+        "max_vif": 1.336,
+        "breusch_pagan_lm": 61.14,
+        "breusch_pagan_p": 8.092999055509305e-10,
+        "test_resid_skew": 1.171,
+        "test_resid_kurtosis": 2.796,
+        "test_jarque_bera_p": 1.5015457340770367e-89
+      },
+      "coef_table": [
+        {
+          "feature": "const",
+          "label": "const",
+          "coef_raw": 3.43174,
+          "std_err": 0.7571,
+          "std_beta": 0.0,
+          "t_stat": 4.533,
+          "p_value": 6.0553e-06,
+          "ci_low": 1.94723,
+          "ci_high": 4.91624,
+          "vif": null
+        },
+        {
+          "feature": "fn_fasting_glucose_median",
+          "label": "Fasting Glucose (mg/dL)",
+          "coef_raw": 0.03246,
+          "std_err": 0.00096,
+          "std_beta": 0.5338,
+          "t_stat": 33.814,
+          "p_value": 5.434993208e-212,
+          "ci_low": 0.03058,
+          "ci_high": 0.03434,
+          "vif": 1.065
+        },
+        {
+          "feature": "log1p_triglycerides",
+          "label": "log(1 + Triglycerides)",
+          "coef_raw": 0.02383,
+          "std_err": 0.07423,
+          "std_beta": 0.0055,
+          "t_stat": 0.321,
+          "p_value": 0.7482462115,
+          "ci_low": -0.12173,
+          "ci_high": 0.16938,
+          "vif": 1.255
+        },
+        {
+          "feature": "fn_cholesterol_median",
+          "label": "Total Cholesterol (mg/dL)",
+          "coef_raw": 0.00223,
+          "std_err": 0.00089,
+          "std_beta": 0.0427,
+          "t_stat": 2.494,
+          "p_value": 0.0126690461,
+          "ci_low": 0.00048,
+          "ci_high": 0.00398,
+          "vif": 1.25
+        },
+        {
+          "feature": "bmi_median",
+          "label": "BMI (kg/m\u00b2)",
+          "coef_raw": -0.02386,
+          "std_err": 0.00616,
+          "std_beta": -0.0631,
+          "t_stat": -3.874,
+          "p_value": 0.0001095599,
+          "ci_low": -0.03594,
+          "ci_high": -0.01178,
+          "vif": 1.133
+        },
+        {
+          "feature": "fn_ta_systolic_median",
+          "label": "Systolic BP (mmHg)",
+          "coef_raw": 0.01243,
+          "std_err": 0.00539,
+          "std_beta": 0.0407,
+          "t_stat": 2.304,
+          "p_value": 0.02128689,
+          "ci_low": 0.00185,
+          "ci_high": 0.02301,
+          "vif": 1.331
+        },
+        {
+          "feature": "fn_ta_diastolic_median",
+          "label": "Diastolic BP (mmHg)",
+          "coef_raw": -0.00019,
+          "std_err": 0.00632,
+          "std_beta": -0.0005,
+          "t_stat": -0.029,
+          "p_value": 0.9766249423,
+          "ci_low": -0.01259,
+          "ci_high": 0.01222,
+          "vif": 1.336
+        },
+        {
+          "feature": "age_at_wx",
+          "label": "Age (years)",
+          "coef_raw": -0.00819,
+          "std_err": 0.00291,
+          "std_beta": -0.0464,
+          "t_stat": -2.816,
+          "p_value": 0.0048882503,
+          "ci_low": -0.0139,
+          "ci_high": -0.00249,
+          "vif": 1.16
+        },
+        {
+          "feature": "sex_male",
+          "label": "Sex (Male = 1)",
+          "coef_raw": -0.17085,
+          "std_err": 0.0623,
+          "std_beta": -0.0439,
+          "t_stat": -2.742,
+          "p_value": 0.0061375784,
+          "ci_low": -0.29301,
+          "ci_high": -0.04869,
+          "vif": 1.096
+        },
+        {
+          "feature": "log1p_visits",
+          "label": "log(1 + Visit Count)",
+          "coef_raw": -0.24361,
+          "std_err": 0.07848,
+          "std_beta": -0.0485,
+          "t_stat": -3.104,
+          "p_value": 0.0019276631,
+          "ci_low": -0.3975,
+          "ci_high": -0.08972,
+          "vif": 1.044
+        }
+      ]
+    },
+    "multiple_sensitivity_meds": {
+      "n_total": 3686,
+      "test_metrics": {
+        "MAE": 1.1368,
+        "RMSE": 1.5669,
+        "R2": 0.2978
+      },
+      "cv5_metrics": {
+        "MAE_mean": 1.1418,
+        "MAE_std": 0.0274,
+        "RMSE_mean": 1.5709,
+        "RMSE_std": 0.0321,
+        "R2_mean": 0.3156,
+        "R2_std": 0.0169
+      },
+      "coef_table": [
+        {
+          "feature": "const",
+          "label": "const",
+          "coef_raw": 3.94503,
+          "std_err": 0.76438,
+          "std_beta": 0.0,
+          "t_stat": 5.161,
+          "p_value": 2.619e-07,
+          "ci_low": 2.44625,
+          "ci_high": 5.4438,
+          "vif": null
+        },
+        {
+          "feature": "fn_fasting_glucose_median",
+          "label": "Fasting Glucose (mg/dL)",
+          "coef_raw": 0.03186,
+          "std_err": 0.00095,
+          "std_beta": 0.524,
+          "t_stat": 33.392,
+          "p_value": 1.631535492e-207,
+          "ci_low": 0.02999,
+          "ci_high": 0.03373,
+          "vif": 1.075
+        },
+        {
+          "feature": "log1p_triglycerides",
+          "label": "log(1 + Triglycerides)",
+          "coef_raw": -0.0025,
+          "std_err": 0.07368,
+          "std_beta": -0.0006,
+          "t_stat": -0.034,
+          "p_value": 0.9729263835,
+          "ci_low": -0.14697,
+          "ci_high": 0.14197,
+          "vif": 1.262
+        },
+        {
+          "feature": "fn_cholesterol_median",
+          "label": "Total Cholesterol (mg/dL)",
+          "coef_raw": 0.0023,
+          "std_err": 0.00088,
+          "std_beta": 0.0441,
+          "t_stat": 2.6,
+          "p_value": 0.009379889,
+          "ci_low": 0.00057,
+          "ci_high": 0.00403,
+          "vif": 1.253
+        },
+        {
+          "feature": "bmi_median",
+          "label": "BMI (kg/m\u00b2)",
+          "coef_raw": -0.02574,
+          "std_err": 0.00616,
+          "std_beta": -0.068,
+          "t_stat": -4.179,
+          "p_value": 3.00765e-05,
+          "ci_low": -0.03782,
+          "ci_high": -0.01367,
+          "vif": 1.157
+        },
+        {
+          "feature": "fn_ta_systolic_median",
+          "label": "Systolic BP (mmHg)",
+          "coef_raw": 0.01289,
+          "std_err": 0.00543,
+          "std_beta": 0.0422,
+          "t_stat": 2.376,
+          "p_value": 0.0175705276,
+          "ci_low": 0.00225,
+          "ci_high": 0.02353,
+          "vif": 1.375
+        },
+        {
+          "feature": "fn_ta_diastolic_median",
+          "label": "Diastolic BP (mmHg)",
+          "coef_raw": 0.00058,
+          "std_err": 0.00626,
+          "std_beta": 0.0016,
+          "t_stat": 0.092,
+          "p_value": 0.9263167482,
+          "ci_low": -0.0117,
+          "ci_high": 0.01285,
+          "vif": 1.337
+        },
+        {
+          "feature": "age_at_wx",
+          "label": "Age (years)",
+          "coef_raw": -0.00933,
+          "std_err": 0.00298,
+          "std_beta": -0.0529,
+          "t_stat": -3.132,
+          "p_value": 0.0017538207,
+          "ci_low": -0.01518,
+          "ci_high": -0.00349,
+          "vif": 1.243
+        },
+        {
+          "feature": "sex_male",
+          "label": "Sex (Male = 1)",
+          "coef_raw": -0.16399,
+          "std_err": 0.06167,
+          "std_beta": -0.0421,
+          "t_stat": -2.659,
+          "p_value": 0.0078776784,
+          "ci_low": -0.28491,
+          "ci_high": -0.04307,
+          "vif": 1.096
+        },
+        {
+          "feature": "log1p_visits",
+          "label": "log(1 + Visit Count)",
+          "coef_raw": -0.52613,
+          "std_err": 0.08542,
+          "std_beta": -0.1048,
+          "t_stat": -6.159,
+          "p_value": 8e-10,
+          "ci_low": -0.69362,
+          "ci_high": -0.35864,
+          "vif": 1.263
+        },
+        {
+          "feature": "antidiabetics_count",
+          "label": "Antidiabetic Prescriptions",
+          "coef_raw": 0.04657,
+          "std_err": 0.00584,
+          "std_beta": 0.135,
+          "t_stat": 7.981,
+          "p_value": 0.0,
+          "ci_low": 0.03513,
+          "ci_high": 0.05801,
+          "vif": 1.249
+        },
+        {
+          "feature": "has_htn",
+          "label": "Hypertension Diagnosis",
+          "coef_raw": -0.11438,
+          "std_err": 0.0793,
+          "std_beta": -0.0237,
+          "t_stat": -1.442,
+          "p_value": 0.1492991408,
+          "ci_low": -0.26988,
+          "ci_high": 0.04111,
+          "vif": 1.177
+        }
+      ]
+    },
+    "patient_grouped_vs_naive_cv": [
+      {
+        "validation_strategy": "Patient-Grouped 5-Fold CV (GroupKFold \u2014 leakage-free)",
+        "n_windows": 7106,
+        "n_unique_patients": 5040,
+        "MAE": 1.228,
+        "RMSE": 1.695,
+        "R2": 0.2576
+      },
+      {
+        "validation_strategy": "Naive Row-Level 5-Fold CV (KFold \u2014 patient/window leakage)",
+        "n_windows": 7106,
+        "n_unique_patients": 5040,
+        "MAE": 1.2262,
+        "RMSE": 1.6942,
+        "R2": 0.2613
+      }
+    ]
+  },
+  "clustering": {
+    "features": [
+      "age_at_wx",
+      "bmi_median",
+      "fn_ta_systolic_median",
+      "fn_ta_diastolic_median",
+      "in_glucose_median"
+    ],
+    "k_metrics": [
+      {
+        "k": 2,
+        "inertia": 191196.9,
+        "silhouette": 0.2326,
+        "calinski_harabasz": 14401.6,
+        "davies_bouldin": 1.654
+      },
+      {
+        "k": 3,
+        "inertia": 167433.2,
+        "silhouette": 0.2296,
+        "calinski_harabasz": 11727.4,
+        "davies_bouldin": 1.5228
+      },
+      {
+        "k": 4,
+        "inertia": 146353.8,
+        "silhouette": 0.2019,
+        "calinski_harabasz": 11315.3,
+        "davies_bouldin": 1.4863
+      },
+      {
+        "k": 5,
+        "inertia": 130196.6,
+        "silhouette": 0.2033,
+        "calinski_harabasz": 11071.5,
+        "davies_bouldin": 1.4563
+      },
+      {
+        "k": 6,
+        "inertia": 117757.1,
+        "silhouette": 0.2043,
+        "calinski_harabasz": 10836.0,
+        "davies_bouldin": 1.3361
+      },
+      {
+        "k": 7,
+        "inertia": 108209.0,
+        "silhouette": 0.2098,
+        "calinski_harabasz": 10552.8,
+        "davies_bouldin": 1.2704
+      },
+      {
+        "k": 8,
+        "inertia": 101303.0,
+        "silhouette": 0.2067,
+        "calinski_harabasz": 10142.6,
+        "davies_bouldin": 1.2838
+      }
+    ],
+    "chosen_k": 4,
+    "n_patients": 49390,
+    "silhouette": 0.202,
+    "inertia": 146353.4,
+    "pca_explained_variance": [
+      0.3662,
+      0.2104
+    ],
+    "centroid_zscores": [
+      {
+        "cluster": "Cluster 1",
+        "Age (years)": -1.1,
+        "BMI (kg/m\u00b2)": -0.44,
+        "Systolic BP (mmHg)": -0.89,
+        "Diastolic BP (mmHg)": -0.88,
+        "Blood Glucose (mg/dL)": -0.51
+      },
+      {
+        "cluster": "Cluster 2",
+        "Age (years)": -0.07,
+        "BMI (kg/m\u00b2)": 0.64,
+        "Systolic BP (mmHg)": 0.52,
+        "Diastolic BP (mmHg)": 0.72,
+        "Blood Glucose (mg/dL)": -0.18
+      },
+      {
+        "cluster": "Cluster 3",
+        "Age (years)": 0.87,
+        "BMI (kg/m\u00b2)": -0.51,
+        "Systolic BP (mmHg)": -0.1,
+        "Diastolic BP (mmHg)": -0.35,
+        "Blood Glucose (mg/dL)": -0.18
+      },
+      {
+        "cluster": "Cluster 4",
+        "Age (years)": 0.16,
+        "BMI (kg/m\u00b2)": 0.1,
+        "Systolic BP (mmHg)": 0.3,
+        "Diastolic BP (mmHg)": 0.27,
+        "Blood Glucose (mg/dL)": 2.1
+      }
+    ],
+    "profile_summary": [
+      {
+        "cluster": 1,
+        "n_patients": 11023,
+        "share_pct": 22.32,
+        "Age (years) [med (IQR)]": "38.0 (28.0\u201347.0)",
+        "BMI (kg/m\u00b2) [med (IQR)]": "26.7 (23.9\u201329.8)",
+        "Systolic BP (mmHg) [med (IQR)]": "110.0 (110.0\u2013120.0)",
+        "Diastolic BP (mmHg) [med (IQR)]": "70.0 (70.0\u201372.5)",
+        "Blood Glucose (mg/dL) [med (IQR)]": "91.0 (84.0\u2013100.0)"
+      },
+      {
+        "cluster": 2,
+        "n_patients": 18337,
+        "share_pct": 37.13,
+        "Age (years) [med (IQR)]": "54.0 (46.0\u201362.0)",
+        "BMI (kg/m\u00b2) [med (IQR)]": "31.6 (29.0\u201335.1)",
+        "Systolic BP (mmHg) [med (IQR)]": "120.0 (120.0\u2013126.0)",
+        "Diastolic BP (mmHg) [med (IQR)]": "80.0 (80.0\u201380.0)",
+        "Blood Glucose (mg/dL) [med (IQR)]": "100.0 (90.0\u2013115.0)"
+      },
+      {
+        "cluster": 3,
+        "n_patients": 14532,
+        "share_pct": 29.42,
+        "Age (years) [med (IQR)]": "68.0 (62.0\u201375.0)",
+        "BMI (kg/m\u00b2) [med (IQR)]": "26.3 (24.2\u201328.7)",
+        "Systolic BP (mmHg) [med (IQR)]": "120.0 (120.0\u2013120.0)",
+        "Diastolic BP (mmHg) [med (IQR)]": "72.5 (70.0\u201380.0)",
+        "Blood Glucose (mg/dL) [med (IQR)]": "100.0 (90.5\u2013114.0)"
+      },
+      {
+        "cluster": 4,
+        "n_patients": 5498,
+        "share_pct": 11.13,
+        "Age (years) [med (IQR)]": "57.0 (50.0\u201365.0)",
+        "BMI (kg/m\u00b2) [med (IQR)]": "29.1 (26.5\u201332.2)",
+        "Systolic BP (mmHg) [med (IQR)]": "120.0 (120.0\u2013120.0)",
+        "Diastolic BP (mmHg) [med (IQR)]": "80.0 (75.0\u201380.0)",
+        "Blood Glucose (mg/dL) [med (IQR)]": "183.0 (160.0\u2013226.0)"
+      }
+    ],
+    "posthoc_summary": [
+      {
+        "cluster": 1,
+        "n_patients": 11023,
+        "share_pct": 22.32,
+        "female_pct": 65.0,
+        "t2d_pct": 13.4,
+        "t2d_comp_pct": 1.8,
+        "htn_pct": 15.6,
+        "dyslip_pct": 19.9,
+        "antidiab_pct": 13.7,
+        "future_any_e11_pct": 14.0,
+        "future_t2d_comp_pct": 2.3
+      },
+      {
+        "cluster": 2,
+        "n_patients": 18337,
+        "share_pct": 37.13,
+        "female_pct": 61.1,
+        "t2d_pct": 40.8,
+        "t2d_comp_pct": 6.8,
+        "htn_pct": 64.8,
+        "dyslip_pct": 37.0,
+        "antidiab_pct": 39.8,
+        "future_any_e11_pct": 42.4,
+        "future_t2d_comp_pct": 8.5
+      },
+      {
+        "cluster": 3,
+        "n_patients": 14532,
+        "share_pct": 29.42,
+        "female_pct": 56.0,
+        "t2d_pct": 46.2,
+        "t2d_comp_pct": 10.9,
+        "htn_pct": 66.1,
+        "dyslip_pct": 32.7,
+        "antidiab_pct": 43.6,
+        "future_any_e11_pct": 47.3,
+        "future_t2d_comp_pct": 13.6
+      },
+      {
+        "cluster": 4,
+        "n_patients": 5498,
+        "share_pct": 11.13,
+        "female_pct": 58.9,
+        "t2d_pct": 96.5,
+        "t2d_comp_pct": 23.0,
+        "htn_pct": 66.6,
+        "dyslip_pct": 46.5,
+        "antidiab_pct": 95.6,
+        "future_any_e11_pct": 96.7,
+        "future_t2d_comp_pct": 28.7
+      }
+    ]
+  },
+  "saved_processed_files": {
+    "baseline_parquet": "C:\\Users\\Administrator\\Desktop\\miniprojet-datasci\\data\\processed\\diabetia_baseline_patients.parquet",
+    "hba1c_parquet": "C:\\Users\\Administrator\\Desktop\\miniprojet-datasci\\data\\processed\\diabetia_hba1c_baseline_cohort.parquet",
+    "baseline_csv": "C:\\Users\\Administrator\\Desktop\\miniprojet-datasci\\data\\processed\\diabetia_baseline_clean_deidentified.csv",
+    "hba1c_csv": "C:\\Users\\Administrator\\Desktop\\miniprojet-datasci\\data\\processed\\diabetia_hba1c_regression_deidentified.csv"
+  }
+}
